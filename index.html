@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11101a">
+  <meta name="description" content="LifeHub – planera vardagen, studierna och pengarna på ett ställe.">
+  <title>LifeHub</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="today-label">DIN PERSONLIGA HUBB</p>
+        <h1>Life<span>Hub</span></h1>
+      </div>
+      <button class="icon-btn" id="install-btn" hidden aria-label="Installera appen">＋</button>
+    </header>
+
+    <main>
+      <section class="view active" id="view-home">
+        <div class="welcome">
+          <div>
+            <p class="muted">Välkommen tillbaka 👋</p>
+            <h2>Din dag, <span id="day-name">på ditt sätt.</span></h2>
+          </div>
+          <div class="avatar">LH</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card purple">
+            <span class="stat-icon">✓</span><p>Att göra</p><strong id="home-tasks">0</strong><small>kvar idag</small>
+          </article>
+          <article class="stat-card green">
+            <span class="stat-icon">↗</span><p>Utgifter denna månad</p><strong id="home-spent">0 kr</strong><small id="home-budget-note">Registrerade utgifter</small>
+          </article>
+          <article class="stat-card blue">
+            <span class="stat-icon">◷</span><p>Fokustid</p><strong id="home-focus">0 min</strong><small>totalt idag</small>
+          </article>
+          <article class="stat-card pink">
+            <span class="stat-icon">✦</span><p>Vanor</p><strong id="home-habits">0/0</strong><small>klara idag</small>
+          </article>
+        </div>
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">ÖVERSIKT</p><h3>Dagens uppgifter</h3></div><button class="text-btn" data-go="tasks">Visa alla →</button></div>
+          <div id="home-task-list" class="compact-list empty-state">Inga uppgifter ännu. Lägg till något du vill få gjort!</div>
+        </section>
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">RUTINER</p><h3>Dina vanor idag</h3></div><button class="text-btn" data-go="daily">Hantera →</button></div>
+          <div id="home-habit-list" class="habit-mini-list empty-state">Lägg till en vana, till exempel läsa eller promenera.</div>
+        </section>
+        <section class="panel quote-panel">
+          <p class="eyebrow">EN SAK I TAGET</p>
+          <h3>Små steg räknas också.</h3>
+          <p class="muted">Du behöver inte göra allt idag. Börja med nästa lilla sak.</p>
+        </section>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="page-title"><p class="eyebrow">FÅ SAKER GJORDA</p><h2>Att göra</h2><p class="muted">Samla uppgifter och bocka av dem när de är klara.</p></div>
+        <form id="task-form" class="form-card">
+          <label for="task-input">Ny uppgift</label>
+          <div class="input-row"><input id="task-input" maxlength="90" placeholder="T.ex. plugga JavaScript" required><button class="primary-btn">Lägg till</button></div>
+        </form>
+        <div class="filter-row">
+          <button class="filter active" data-filter="all">Alla</button><button class="filter" data-filter="open">Kvar</button><button class="filter" data-filter="done">Klart</button>
+        </div>
+        <div id="task-list" class="stack-list"></div>
+      </section>
+
+      <section class="view" id="view-money">
+        <div class="page-title"><p class="eyebrow">HA KOLL PÅ PENGARNA</p><h2>Pengar</h2><p class="muted">En enkel överblick över utgifter och budget.</p></div>
+        <div class="money-summary">
+          <div><p class="muted">Utgifter denna månad</p><strong id="money-total">0 kr</strong></div>
+          <div class="budget-ring" id="budget-ring"><span id="budget-percent">0%</span></div>
+        </div>
+        <form id="budget-form" class="form-card">
+          <label for="budget-input">Månadsbudget (kr)</label>
+          <div class="input-row"><input id="budget-input" type="number" min="0" step="1" placeholder="T.ex. 3000"><button class="secondary-btn">Spara</button></div>
+        </form>
+        <form id="expense-form" class="form-card">
+          <h3>Lägg till utgift</h3>
+          <label for="expense-name">Vad köpte du?</label><input id="expense-name" maxlength="60" placeholder="T.ex. lunch" required>
+          <div class="two-col">
+            <div><label for="expense-amount">Belopp (kr)</label><input id="expense-amount" type="number" min="0.01" step="0.01" placeholder="89" required></div>
+            <div><label for="expense-category">Kategori</label><select id="expense-category"><option>Mat</option><option>Transport</option><option>Nöje</option><option>Shopping</option><option>Räkningar</option><option>Övrigt</option></select></div>
+          </div>
+          <button class="primary-btn full-btn">Spara utgift</button>
+        </form>
+        <section class="panel"><div class="section-heading"><div><p class="eyebrow">HISTORIK</p><h3>Senaste utgifter</h3></div></div><div id="expense-list" class="stack-list"></div></section>
+        <section class="panel savings-panel">
+          <p class="eyebrow">SPARMÅL</p><h3>Dröm lite större.</h3>
+          <form id="savings-form" class="two-col">
+            <div><label for="savings-name">Vad sparar du till?</label><input id="savings-name" placeholder="T.ex. ny dator"></div>
+            <div><label for="savings-target">Mål (kr)</label><input id="savings-target" type="number" min="1" placeholder="8000"></div>
+            <button class="secondary-btn full-btn">Spara mål</button>
+          </form>
+          <div id="savings-display" class="muted">Inget sparmål ännu.</div>
+          <form id="savings-add-form" class="input-row hidden"><input id="savings-add" type="number" min="1" placeholder="Lägg till sparat belopp"><button class="primary-btn">Lägg till</button></form>
+        </section>
+      </section>
+
+      <section class="view" id="view-study">
+        <div class="page-title"><p class="eyebrow">LÄR DIG MER</p><h2>Studier</h2><p class="muted">Planera plugget och fokusera på en sak i taget.</p></div>
+        <div class="focus-card">
+          <p class="eyebrow">FOKUSSESSION</p><div class="timer" id="timer">25:00</div><p class="muted" id="timer-status">Redo när du är.</p>
+          <div class="timer-controls"><button class="primary-btn" id="timer-start">Starta</button><button class="secondary-btn" id="timer-reset">Återställ</button></div>
+          <div class="timer-presets"><button class="filter active" data-minutes="25">25 min</button><button class="filter" data-minutes="15">15 min</button><button class="filter" data-minutes="5">5 min</button></div>
+        </div>
+        <form id="study-form" class="form-card">
+          <h3>Lägg till studieuppgift</h3>
+          <label for="study-input">Vad behöver du plugga?</label><input id="study-input" maxlength="90" placeholder="T.ex. repetera algebra" required>
+          <div class="two-col"><div><label for="study-date">Deadline</label><input id="study-date" type="date"></div><div><label for="study-subject">Ämne</label><input id="study-subject" maxlength="30" placeholder="Matte"></div></div>
+          <button class="primary-btn full-btn">Lägg till</button>
+        </form>
+        <section class="panel"><div class="section-heading"><div><p class="eyebrow">DIN STUDIEPLAN</p><h3>Att plugga</h3></div></div><div id="study-list" class="stack-list"></div></section>
+      </section>
+
+      <section class="view" id="view-daily">
+        <div class="page-title"><p class="eyebrow">BYGG EN VARDAG DU GILLAR</p><h2>Min vardag</h2><p class="muted">Vanor, reflektioner och små mål.</p></div>
+        <form id="habit-form" class="form-card">
+          <label for="habit-input">Lägg till en vana</label><div class="input-row"><input id="habit-input" maxlength="50" placeholder="T.ex. läsa 10 minuter" required><button class="primary-btn">Lägg till</button></div>
+        </form>
+        <section class="panel"><div class="section-heading"><div><p class="eyebrow">DAGLIG CHECKLISTA</p><h3>Vanor</h3></div></div><div id="habit-list" class="stack-list"></div></section>
+        <section class="panel">
+          <p class="eyebrow">JOURNAL</p><h3>Hur har dagen varit?</h3>
+          <form id="journal-form"><textarea id="journal-text" rows="5" maxlength="1500" placeholder="Skriv några rader om dagen..."></textarea><button class="primary-btn full-btn">Spara anteckning</button></form>
+          <p class="muted tiny" id="journal-status">Anteckningen sparas på den här enheten.</p>
+        </section>
+      </section>
+
+      <section class="view" id="view-notes">
+        <div class="page-title"><p class="eyebrow">FÅNGA DINA IDÉER</p><h2>Anteckningar</h2><p class="muted">Skriv ner idéer, listor och saker att komma ihåg.</p></div>
+        <form id="note-form" class="form-card"><label for="note-title">Rubrik</label><input id="note-title" maxlength="70" placeholder="En idé..." required><label for="note-body">Anteckning</label><textarea id="note-body" rows="4" maxlength="2000" placeholder="Skriv här..." required></textarea><button class="primary-btn full-btn">Spara anteckning</button></form>
+        <div id="notes-list" class="stack-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Huvudmeny">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>Hem</small></button>
+      <button class="nav-item" data-view="tasks"><span>✓</span><small>Att göra</small></button>
+      <button class="nav-item" data-view="money"><span>◎</span><small>Pengar</small></button>
+      <button class="nav-item" data-view="study"><span>◷</span><small>Studier</small></button>
+      <button class="nav-item" data-view="daily"><span>✦</span><small>Vardag</small></button>
+      <button class="nav-item" data-view="notes"><span>▤</span><small>Noter</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
